@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Pacifico&family=Montserrat&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  width:100vw;height:100vh;
+  background:linear-gradient(160deg,#16002b,#2b1055);
+  color:#fff;
+  overflow:hidden;
+  font-family:Poppins,sans-serif;
+}
+.page{
+  display:none;
+  width:100%;height:100%;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+.page.active{display:flex}
+
+/* Gift box */
+.gift{
+  font-size:120px;
+  cursor:pointer;
+  animation:wiggle 1.2s infinite;
+}
+@keyframes wiggle{
+  0%,100%{transform:rotate(0);}
+  25%{transform:rotate(6deg);}
+  75%{transform:rotate(-6deg);}
+}
+.gift.open{
+  animation:none;
+  transform:rotateX(60deg) scale(1.2);
+}
+
+/* Broken box */
+.broken{font-size:90px;}
+.bold{font-size:24px;font-weight:900;margin-top:15px;}
+
+/* Page 4 – Box Fix */
+.box-area{
+  position:relative;
+  width:220px;height:220px;
+  display:flex;justify-content:center;align-items:center;
+}
+.part{
+  width:70px;height:70px;
+  background:#ff6fb1;
+  display:flex;justify-content:center;align-items:center;
+  font-size:36px;cursor:pointer;
+  border-radius:15px;
+  position:absolute;
+  transition:all 0.6s ease, transform 0.6s ease;
+  box-shadow:0 6px 12px rgba(0,0,0,0.3);
+}
+.part.fixed{
+  top:80px !important;
+  left:80px !important;
+  right:auto !important;
+  bottom:auto !important;
+  transform:scale(1.2);
+  background:#ffd166;
+}
+.fix-btn{
+  padding:10px 20px;
+  background:#06d6a0;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
+  opacity:0;
+  transition:opacity 0.5s;
+}
+
+/* Countdown */
+.count{font-size:80px;animation:pulse 1s infinite;}
+@keyframes pulse{50%{transform:scale(1.2);}}
+
+/* Wish Page */
+.wish{
+  max-height:80vh;
+  overflow:auto;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.wish .start{
+  font-family:'Pacifico', cursive;
+  font-size:26px;
+  color:#ff8de6;
+}
+.wish .mid{
+  font-family:'Montserrat', sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  margin-top:15px;
+}
+.wish .end{
+  margin-top:20px;
+  font-family:'Pacifico', cursive;
+  font-size:28px;
+  color:#7df9ff;
+}
+
+/* Final gift box */
+.finalBox{
+  font-size:140px;
+  margin-top:20px;
+  animation:wiggle 1s infinite;
+  position:relative;
+  cursor:pointer;
+  display:inline-block;
+}
+.finalTimer{
+  font-weight:bold;
+  font-size:28px;
+  margin-top:10px;
+}
+
+/* Chocolate / Balloon animation */
+.flying{
+  position:fixed;
+  font-size:24px;
+  animation:fly linear forwards;
+  pointer-events:none;
+  z-index:0;
+}
+.flying.choco{font-size:36px;text-shadow:0 0 8px gold;}
+@keyframes fly{
+  0%{top:100%;opacity:1;}
+  100%{top:-10%;opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="p1">
+  <h2>🎁 Open pannunga</h2>
+  <div class="gift" onclick="openGift(this,2)">🎁</div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="p2">
+  <h2>Again open pannu</h2>
+  <div class="gift" onclick="openGift(this,3)">🎁</div>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="p3">
+  <div class="broken">💥🎁💔</div>
+  <div class="bold">ENNA THODA SONNA ODACHUTA 😜</div>
+  <button onclick="go(4)" class="fix-btn" style="opacity:1;">Odanja box fix pannu</button>
+</div>
+
+<!-- Page 4 – Box Fix -->
+<div class="page" id="p4">
+  <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;">
+    <h2 style="margin-bottom:20px;">🧩 Odanja box fix pannu</h2>
+    <div class="box-area">
+      <div class="part tl" onclick="boxClick(this)" style="top:-30px; left:-30px;">🎁</div>
+      <div class="part tr" onclick="boxClick(this)" style="top:-30px; right:-30px;">🎁</div>
+      <div class="part bl" onclick="boxClick(this)" style="bottom:-30px; left:-30px;">🎁</div>
+      <div class="part br" onclick="boxClick(this)" style="bottom:-30px; right:-30px;">🎁</div>
+    </div>
+    <button id="nextBoxBtn" onclick="nextFromBox()" class="fix-btn">Next</button>
+  </div>
+</div>
+
+<!-- Page 5 – Countdown -->
+<div class="page" id="p5">
+  <div class="count" id="count">10</div>
+</div>
+
+<!-- Page 6 – Wish + Continuous Chocolate Animation -->
+<div class="page" id="p6">
+  <div class="wish" id="wishContent">
+    <div class="start">
+🌛💗 Many more happy returns of the day 💙<br>
+and happy birthday to my Lilly (pally 😅) 😍🎂
+    </div>
+    <div class="mid">
+❣️To tell you the truth,<br>
+I don’t know when or how you came into my life 💞<br>
+but once you did… there’s really no escaping it 😄🫂<br><br>
+
+Busy days, new people, chaos ellam irundhaalum,<br>
+nee irukkura place en life-la fixed-aa irukku 🫂🌍<br>
+adha yaaralayum occupy panna mudiyadhu 🫡<br><br>
+
+I don’t easily get close to people 🙊<br>
+aana unkooda adhu romba natural-aa nadandhudhu.<br>No force, no drama ⛄<br><br>
+
+🌎The pages of life are very few, 🏃‍♂️but when we travel through them with people we like, the interest is beyond measure.🩸<br><br>
+
+You get angry often 😾 and love picking fights 😄<br>
+and honestly, don’t change that.<br>Fight more, argue more… 🫀<br>
+somehow even that makes things fun with you.<br><br>
+
+Apram health-aa nalla paathuko 😌<br>
+happy-aa iru, sirichute iru…<br>
+romba sirichu paithiyam aairatha 😄🤍<br><br>
+
+I’m always with you 🫂
+    </div>
+    <div class="end">
+Once again porandhanaal vaazhthukkal di paithiyakkaari 🎂💙
+    </div>
+    <div class="finalBox" onclick="openFinal()">🎁</div>
+    <div class="finalTimer" id="finalTimer">04:00</div>
+  </div>
+</div>
+
+<!-- Page 7 – Final Surprise -->
+<div class="page" id="p7">
+  <h2>🎉.. ITHULA ONNUM ILLA KEELA POTRU😂.. 🎉</h2>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+
+  if(n===5) startCount();
+  if(n===6){
+    startFinalTimer();
+    startChocolateFlow();
+  }else{
+    stopChocolateFlow();
+  }
+}
+
+/* Gift open pages */
+function openGift(el,next){
+  el.classList.add('open');
+  setTimeout(()=>go(next),900);
+}
+
+/* Page 4 – Box Fix */
+let fixedCount = 0;
+function boxClick(el){
+  if(el.classList.contains("fixed")) return;
+  el.classList.add("fixed");
+  fixedCount++;
+  if(fixedCount===4){
+    document.getElementById('nextBoxBtn').style.opacity=1;
+  }
+}
+function nextFromBox(){ go(5); }
+
+/* Countdown */
+function startCount(){
+  let c=10;
+  let el=document.getElementById('count');
+  let i=setInterval(()=>{
+    el.textContent=c--;
+    if(c<0){clearInterval(i);go(6);}
+  },700);
+}
+
+/* Final Timer on Box */
+let finalReady=false;
+function startFinalTimer(){
+  let t=240; // 4 min
+  const el=document.getElementById('finalTimer');
+  const i=setInterval(()=>{
+    let m=String(Math.floor(t/60)).padStart(2,'0');
+    let s=String(t%60).padStart(2,'0');
+    el.textContent=`${m}:${s}`;
+    t--;
+    if(t<0){clearInterval(i); finalReady=true;}
+  },1000);
+}
+
+/* Final Gift Box Click */
+function openFinal(){
+  if(finalReady){
+    go(7);
+    startChocolateFlow(); // optional, continue animation
+  }
+}
+
+/* Continuous Chocolate Flow */
+let chocolateInterval;
+function startChocolateFlow(){
+  if(chocolateInterval) clearInterval(chocolateInterval);
+  chocolateInterval=setInterval(()=>{
+    const items=["🎈","🍫","🍬","🍭","🎉"];
+    const e=document.createElement("div");
+    e.className="flying";
+    e.textContent=items[Math.floor(Math.random()*items.length)];
+    if(e.textContent==="🍫") e.classList.add("choco");
+    e.style.left=Math.random()*90 + "%";
+    e.style.animationDuration=(6 + Math.random()*4) + "s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),10000);
+  }, 800);
+}
+function stopChocolateFlow(){
+  if(chocolateInterval) clearInterval(chocolateInterval);
+}
+</script>
+
+</body>
+</html>
